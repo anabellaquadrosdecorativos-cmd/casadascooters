@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa das Scooters | Mobilidade Elétrica, Acessórios e Oficina em Camboriú</title>
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #d1fae5;
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --danger: #dc2626;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: inherit; }
+
+    /* Header */
+    header {
+      background: var(--secondary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; color: #fff; }
+    .logo span { color: #34d399; }
+    nav { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+    nav a { font-weight: 500; font-size: 0.95rem; color: #cbd5e1; transition: color 0.2s; }
+    nav a:hover { color: #34d399; }
+    .btn-cart {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-cart:hover { background: var(--primary-dark); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+      color: #fff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 850px; margin: 0 auto; }
+    .badge-hero {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 1rem; }
+    .hero p { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid #475569;
+      padding: 0.85rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .btn-outline:hover { border-color: #34d399; color: #34d399; }
+
+    /* Sections */
+    .section { max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem; scroll-margin-top: 75px; }
+    .section-title { text-align: center; margin-bottom: 2.5rem; }
+    .section-title h2 { font-size: 2rem; color: var(--secondary); margin-bottom: 0.5rem; }
+    .section-title p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Filters */
+    .filters { display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn {
+      padding: 0.55rem 1.2rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.07); }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+    .card-icon {
+      height: 110px;
+      background: #f1f5f9;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--secondary); }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 1rem; }
+    .card-actions { display: flex; gap: 0.5rem; }
+    .btn-add {
+      flex: 1;
+      background: var(--secondary);
+      color: #fff;
+      padding: 0.65rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .btn-add:hover { background: #1e293b; }
+    .btn-whats-sm {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Oficina */
+    .oficina-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 820px) { .oficina-wrap { grid-template-columns: 1fr; } }
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+    }
+    .service-item label { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; cursor: pointer; }
+    .service-price { font-weight: 700; color: var(--primary-dark); }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary);
+      color: #cbd5e1;
+      padding: 3rem 1.5rem 2rem;
+      margin-top: 3rem;
+    }
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 0.75rem; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+    .btn-admin-link {
+      background: #1e293b;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .btn-admin-link:hover { color: #fff; border-color: #34d399; }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 980px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      position: relative;
+    }
+    .modal-sm { max-width: 460px; }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .close-btn { font-size: 1.5rem; background: none; color: var(--muted); }
+
+    /* Admin Dashboard */
+    .admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .admin-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .admin-tab.active { background: var(--secondary); color: #fff; }
+    .alert-box {
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .alert-warn { background: #fef3c7; border-left: 4px solid #f59e0b; }
+    .alert-danger { background: #fee2e2; border-left: 4px solid #dc2626; }
+    .alert-info { background: #e0f2fe; border-left: 4px solid #0284c7; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.7rem; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; }
+    .badge-status { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .st-ok { background: #d1fae5; color: #065f46; }
+    .st-low { background: #fee2e2; color: #991b1b; }
+    .promo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">⚡ Casa das <span>Scooters</span></a>
+      <nav>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#oficina">Oficina Mecânica</a>
+        <a href="#contato">Localização</a>
+        <button class="btn-cart" onclick="openCart()">🛒 Orçamento (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="badge-hero">📍 Monte Alegre — Camboriú/SC | Venda e Oficina Especializada</span>
+      <h1>Mobilidade Elétrica, Acessórios e Assistência Técnica Completa</h1>
+      <p>Scooters elétricas que dispensam CNH, capacetes urbanos, retrovisores e oficina mecânica especializada com orçamento rápido pelo WhatsApp.</p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver Scooters e Acessórios</a>
+        <a href="#oficina" class="btn-outline">Agendar na Oficina</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="section">
+    <div class="section-title">
+      <h2>Catálogo Casa das Scooters</h2>
+      <p>Escolha os modelos e acessórios para montar seu pedido e enviar direto para nossa equipe no WhatsApp.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos (10)</button>
+      <button class="filter-btn" onclick="filterProducts('scooter', this)">Scooters Elétricas (4)</button>
+      <button class="filter-btn" onclick="filterProducts('capacete', this)">Capacetes (3)</button>
+      <button class="filter-btn" onclick="filterProducts('espelho', this)">Espelhos Retrovisores (3)</button>
+    </div>
+
+    <div class="grid" id="product-grid">
+      <div class="card">
+        <div>
+          <span class="card-tag">Dispensa CNH • 32 km/h</span>
+          <div class="card-icon">🛵</div>
+          <h3>Xplore Scooter Elétrica Urban 500W</h3>
+          <p>Bateria removível 48V/12Ah, leve e ideal para o dia a dia.</p>
+        </div>
+        <div>
+          <div class="price">R$ 3.329,10</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(1)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(1)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">2 Lugares • 1000W</span>
+          <div class="card-icon">⚡</div>
+          <h3>Scooter Elétrica Tui Mais-S</h3>
+          <p>Assento duplo, suspensão reforçada e autonomia de até 60 km.</p>
+        </div>
+        <div>
+          <div class="price">R$ 6.745,24</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(2)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(2)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Chave NFC • Baú Incluso</span>
+          <div class="card-icon">🔋</div>
+          <h3>Scooter Elétrica Yoyo Racing N9 1000W</h3>
+          <p>Partida por aproximação, bateria de lítio removível e baú traseiro.</p>
+        </div>
+        <div>
+          <div class="price">R$ 8.099,10</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(3)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(3)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Estilo Chopper • 3000W</span>
+          <div class="card-icon">🏍️</div>
+          <h3>City Coco M2 Chopper 3000W</h3>
+          <p>Pneus largos, alta potência e bateria removível de longa duração.</p>
+        </div>
+        <div>
+          <div class="price">R$ 16.602,00</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(4)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(4)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Leve & Urbano</span>
+          <div class="card-icon">🪖</div>
+          <h3>Capacete Aberto Liberty Compact Pro Tork</h3>
+          <p>Viseira transparente de dupla curvatura e fecho micrométrico.</p>
+        </div>
+        <div>
+          <div class="price">R$ 91,07</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(5)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(5)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Conforto Diário</span>
+          <div class="card-icon">⛑️</div>
+          <h3>Capacete Taurus Wind V3 Tecno</h3>
+          <p>Casco em ABS leve (1,1 kg) com forração hipoalergênica.</p>
+        </div>
+        <div>
+          <div class="price">R$ 145,00</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(6)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(6)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">4 em 1 • Viseira Solar</span>
+          <div class="card-icon">🛡️</div>
+          <h3>Capacete Darth Norisk</h3>
+          <p>Pala e máscara removíveis com viseira solar interna.</p>
+        </div>
+        <div>
+          <div class="price">R$ 759,90</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(7)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(7)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Rosca 8mm Padrão</span>
+          <div class="card-icon">🪞</div>
+          <h3>Par Retrovisor 8mm Universal Scooter</h3>
+          <p>Lente convexa anti-ponto cego compatível com scooters elétricas.</p>
+        </div>
+        <div>
+          <div class="price">R$ 44,89</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(8)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(8)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Estilo Clássico</span>
+          <div class="card-icon">🔘</div>
+          <h3>Par Espelho Retrovisor Mini Redondo</h3>
+          <p>Acabamento compacto com articulação metálica ajustável.</p>
+        </div>
+        <div>
+          <div class="price">R$ 37,99</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(9)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(9)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="card-tag">Rosca 10mm • Haste Longa</span>
+          <div class="card-icon">🔭</div>
+          <h3>Par Retrovisor Adventure Fullpro 10mm</h3>
+          <p>Campo de visão ampliado para scooters maiores e motos.</p>
+        </div>
+        <div>
+          <div class="price">R$ 164,90</div>
+          <div class="card-actions">
+            <button class="btn-add" onclick="addToCart(10)">+ Orçamento</button>
+            <button class="btn-whats-sm" onclick="buyDirect(10)">WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oficina Mecânica -->
+  <section id="oficina" class="section">
+    <div class="section-title">
+      <h2>Oficina Mecânica & Revisão Especializada</h2>
+      <p>Manutenção preventiva, troca de óleo, freios, baterias e revisão periódica a cada 6 meses.</p>
+    </div>
+
+    <div class="oficina-wrap">
+      <div>
+        <h3 style="margin-bottom: 1rem;">1. Selecione os Serviços Desejados</h3>
+        <div id="service-list">
+          <div class="service-item">
+            <label><input type="checkbox" value="Revisão Geral e Freios" data-price="120" onchange="calcOficina()"> Revisão Geral e Freios</label>
+            <span class="service-price">R$ 120,00</span>
+          </div>
+          <div class="service-item">
+            <label><input type="checkbox" value="Diagnóstico Bateria e Controladora" data-price="90" onchange="calcOficina()"> Diagnóstico Bateria e Controladora</label>
+            <span class="service-price">R$ 90,00</span>
+          </div>
+          <div class="service-item">
+            <label><input type="checkbox" value="Troca de Óleo / Lubrificação" data-price="60" onchange="calcOficina()"> Troca de Óleo / Lubrificação</label>
+            <span class="service-price">R$ 60,00</span>
+          </div>
+          <div class="service-item">
+            <label><input type="checkbox" value="Troca de Pneus e Câmaras" data-price="65" onchange="calcOficina()"> Troca de Pneus e Câmaras</label>
+            <span class="service-price">R$ 65,00</span>
+          </div>
+          <div class="service-item">
+            <label><input type="checkbox" value="Instalação de Acessórios/Retrovisores" data-price="40" onchange="calcOficina()"> Instalação de Acessórios/Retrovisores</label>
+            <span class="service-price">R$ 40,00</span>
+          </div>
+        </div>
+        <div style="margin-top: 1rem; font-size: 1.15rem; font-weight: 700;">
+          Estimativa de Serviços: <span id="oficina-total" style="color: var(--primary-dark);">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom: 1rem;">2. Dados da Scooter / Moto</h3>
+        <div class="form-group">
+          <label>Seu Nome</label>
+          <input type="text" id="of-nome" placeholder="Ex.: Carlos Silva" />
+        </div>
+        <div class="form-group">
+          <label>Modelo da Scooter ou Moto</label>
+          <input type="text" id="of-modelo" placeholder="Ex.: Scooter 1000W, City Coco, Biz..." />
+        </div>
+        <div class="form-group">
+          <label>Turno Preferido</label>
+          <select id="of-turno">
+            <option>Manhã (08:30 às 12:00)</option>
+            <option>Tarde (13:30 às 18:00)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Observações ou Sintoma</label>
+          <textarea id="of-obs" rows="2" placeholder="Descreva o barulho, falha elétrica ou peça que precisa..."></textarea>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="enviarOficinaWhats()">
+          📲 Enviar Orçamento da Oficina no WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contato">
+    <div class="footer-grid">
+      <div>
+        <h4>⚡ Casa das Scooters</h4>
+        <p>Sua loja completa de scooters elétricas, capacetes, retrovisores e oficina mecânica especializada em Camboriú.</p>
+      </div>
+      <div>
+        <h4>Endereço da Loja e Oficina</h4>
+        <p>Rua Monte Agulhas Negras, 353 — Sala<br>Bairro Monte Alegre — Camboriú/SC<br>CEP 88348-408</p>
+      </div>
+      <div>
+        <h4>Atendimento WhatsApp</h4>
+        <p>📱 (51) 99529-7018</p>
+        <p style="margin-top: 0.5rem;">
+          <a href="https://wa.me/5551995297018?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Casa%20das%20Scooters." target="_blank" style="color: #34d399; font-weight: 600;">Iniciar conversa agora →</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Casa das Scooters — Todos os direitos reservados.</span>
+      <button class="btn-admin-link" onclick="openAdminLogin()">🔒 Área Restrita / Equipe</button>
+    </div>
+  </footer>
+
+  <!-- Modal Carrinho -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>🛒 Seu Orçamento</h3>
+        <button class="close-btn" onclick="closeModal('cart-modal')">&times;</button>
+      </div>
+      <div id="cart-items"></div>
+      <div style="border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1rem;">
+        <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; margin-bottom: 1rem;">
+          <span>Total Estimado:</span>
+          <span id="cart-total">R$ 0,00</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="sendCartWhats()">
+          📲 Finalizar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Login Admin -->
+  <div class="modal-backdrop" id="login-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>🔒 Acesso da Equipe</h3>
+        <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">
+        Protótipo do painel interno da <strong>Casa das Scooters</strong>. Use a senha de demonstração: <strong>1234</strong>
+      </p>
+      <div class="form-group">
+        <label>Senha da Loja</label>
+        <input type="password" id="admin-pass" value="1234" />
+      </div>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="checkAdminLogin()">Entrar no Painel</button>
+    </div>
+  </div>
+
+  <!-- Modal Painel Interno -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3>☀️ Bom dia, Equipe Casa das Scooters!</h3>
+          <small style="color: var(--muted);">Resumo de abertura da loja, lembretes do dia, estoque e pós-venda</small>
+        </div>
+        <button class="close-btn" onclick="closeModal('admin-modal')">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('tab-lembretes', this)">🔔 Lembretes do Dia (4)</button>
+        <button class="admin-tab" onclick="switchTab('tab-estoque', this)">📦 Estoque & Vendas</button>
+        <button class="admin-tab" onclick="switchTab('tab-parcelas', this)">💳 Parcelas & Crediário</button>
+        <button class="admin-tab" onclick="switchTab('tab-promocoes', this)">📣 Promoções & Pós-Venda</button>
+      </div>
+
+      <!-- Tab Lembretes -->
+      <div id="tab-lembretes" class="tab-content">
+        <div class="alert-box alert-danger">
+          <div>
+            <strong>💳 Parcela Vencendo Hoje:</strong> Marcos Oliveira — Parcela 3/6 (R$ 580,00) • Scooter Tui Mais-S
+          </div>
+          <button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Olá Marcos! Passando para lembrar que a parcela 3/6 da sua scooter na Casa das Scooters vence hoje. Qualquer dúvida estamos à disposição!')">Cobrar no Whats</button>
+        </div>
+
+        <div class="alert-box alert-warn">
+          <div>
+            <strong>🔧 Revisão de 6 Meses:</strong> Juliana Mendes — Comprou Scooter Yoyo N9 há 6 meses (Revisão preventiva)
+          </div>
+          <button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Olá Juliana! Tudo bem? Sua scooter completou 6 meses e já está na hora da revisão preventiva aqui na Casa das Scooters em Camboriú. Vamos agendar?')">Avisar Revisão</button>
+        </div>
+
+        <div class="alert-box alert-warn">
+          <div>
+            <strong>🛢️ Troca de Óleo / Manutenção:</strong> Rafael Costa — Moto 150cc atingiu 3.000 km desde a última troca
+          </div>
+          <button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Olá Rafael! Aqui é da oficina Casa das Scooters. Passando para lembrar da troca de óleo programada da sua moto. Quer reservar um horário hoje?')">Lembrar Troca</button>
+        </div>
+
+        <div class="alert-box alert-info">
+          <div>
+            <strong>📦 Alerta de Estoque Mínimo:</strong> Capacete Taurus Wind V3 está com apenas <strong>1 unidade</strong> na loja!
+          </div>
+          <button class="btn-add" style="flex:0; padding: 0.5rem 0.9rem;" onclick="switchTab('tab-estoque', document.querySelectorAll('.admin-tab')[1])">Ver Estoque</button>
+        </div>
+      </div>
+
+      <!-- Tab Estoque -->
+      <div id="tab-estoque" class="tab-content" style="display:none;">
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem;">Registre vendas rápidas para dar baixa automática no estoque (salvo no navegador):</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Preço</th>
+              <th>Qtd. Atual</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="admin-stock-table"></tbody>
+        </table>
+      </div>
+
+      <!-- Tab Parcelas -->
+      <div id="tab-parcelas" class="tab-content" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Produto / Serviço</th>
+              <th>Vencimento</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Marcos Oliveira</td>
+              <td>Scooter Tui Mais-S (3/6)</td>
+              <td>Hoje</td>
+              <td>R$ 580,00</td>
+              <td><span class="badge-status st-low">Vence Hoje</span></td>
+              <td><button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Olá Marcos! Lembrete amigável da sua parcela na Casa das Scooters.')">WhatsApp</button></td>
+            </tr>
+            <tr>
+              <td>Fernanda Lima</td>
+              <td>Xplore Urban 500W (2/10)</td>
+              <td>Em 3 dias</td>
+              <td>R$ 350,00</td>
+              <td><span class="badge-status st-ok">Em dia</span></td>
+              <td><button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Olá Fernanda! Passando para enviar o lembrete da sua próxima parcela.')">WhatsApp</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Tab Promoções -->
+      <div id="tab-promocoes" class="tab-content" style="display:none;">
+        <div class="promo-card">
+          <h4>🚀 Lançamento: Chegou a Nova Linha City Coco 3000W!</h4>
+          <p style="font-size: 0.88rem; color: var(--muted); margin: 0.4rem 0;">Ideal para enviar para clientes que já compraram modelos de entrada e querem fazer upgrade.</p>
+          <button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Novidade na Casa das Scooters! Chegou a nova City Coco 3000W na nossa loja no Monte Alegre. Venha fazer um test-ride!')">Copiar / Enviar Oferta</button>
+        </div>
+        <div class="promo-card">
+          <h4>🪖 Combo Segurança: Capacete + Par de Retrovisores com 15% OFF</h4>
+          <p style="font-size: 0.88rem; color: var(--muted); margin: 0.4rem 0;">Ótimo para oferecer a quem trouxe a scooter na oficina recentemente.</p>
+          <button class="btn-whats-sm" onclick="msgCliente('51995297018', 'Promoção relâmpago na Casa das Scooters: Capacete Urbano + Par de Retrovisores 8mm com 15% de desconto esta semana!')">Copiar / Enviar Oferta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATS_NUMBER = "5551995297018";
+
+    const defaultProducts = [
+      { id: 1, cat: "scooter", tag: "Dispensa CNH • 32 km/h", icon: "🛵", name: "Xplore Scooter Elétrica Urban 500W", desc: "Bateria removível 48V/12Ah, leve e ideal para o dia a dia.", price: 3329.10, stock: 4 },
+      { id: 2, cat: "scooter", tag: "2 Lugares • 1000W", icon: "⚡", name: "Scooter Elétrica Tui Mais-S", desc: "Assento duplo, suspensão reforçada e autonomia de até 60 km.", price: 6745.24, stock: 2 },
+      { id: 3, cat: "scooter", tag: "Chave NFC • Baú Incluso", icon: "🔋", name: "Scooter Elétrica Yoyo Racing N9 1000W", desc: "Partida por aproximação, bateria de lítio removível e baú traseiro.", price: 8099.10, stock: 3 },
+      { id: 4, cat: "scooter", tag: "Estilo Chopper • 3000W", icon: "🏍️", name: "City Coco M2 Chopper 3000W", desc: "Pneus largos, alta potência e bateria removível de longa duração.", price: 16602.00, stock: 1 },
+      { id: 5, cat: "capacete", tag: "Leve & Urbano", icon: "🪖", name: "Capacete Aberto Liberty Compact Pro Tork", desc: "Viseira transparente de dupla curvatura e fecho micrométrico.", price: 91.07, stock: 8 },
+      { id: 6, cat: "capacete", tag: "Conforto Diário", icon: "⛑️", name: "Capacete Taurus Wind V3 Tecno", desc: "Casco em ABS leve (1,1 kg) com forração hipoalergênica.", price: 145.00, stock: 1 },
+      { id: 7, cat: "capacete", tag: "4 em 1 • Viseira Solar", icon: "🛡️", name: "Capacete Darth Norisk", desc: "Pala e máscara removíveis com viseira solar interna.", price: 759.90, stock: 3 },
+      { id: 8, cat: "espelho", tag: "Rosca 8mm Padrão", icon: "🪞", name: "Par Retrovisor 8mm Universal Scooter", desc: "Lente convexa anti-ponto cego compatível com scooters elétricas.", price: 44.89, stock: 12 },
+      { id: 9, cat: "espelho", tag: "Estilo Clássico", icon: "🔘", name: "Par Espelho Retrovisor Mini Redondo", desc: "Acabamento compacto com articulação metálica ajustável.", price: 37.99, stock: 7 },
+      { id: 10, cat: "espelho", tag: "Rosca 10mm • Haste Longa", icon: "🔭", name: "Par Retrovisor Adventure Fullpro 10mm", desc: "Campo de visão ampliado para scooters maiores e motos.", price: 164.90, stock: 5 }
+    ];
+
+    let products = defaultProducts;
+    try {
+      const saved = localStorage.getItem("cds_products");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) products = parsed;
+      }
+    } catch (e) {}
+
+    let cart = [];
+
+    function formatBRL(val) {
+      return Number(val).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderProducts(filter) {
+      const f = filter || "todos";
+      const grid = document.getElementById("product-grid");
+      if (!grid) return;
+      const list = f === "todos" ? products : products.filter(p => p.cat === f);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <span class="card-tag">${p.tag}</span>
+            <div class="card-icon">${p.icon}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div>
+            <div class="price">${formatBRL(p.price)}</div>
+            <div class="card-actions">
+              <button class="btn-add" onclick="addToCart(${p.id})">+ Orçamento</button>
+              <button class="btn-whats-sm" onclick="buyDirect(${p.id})">WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts(cat);
+    }
+
+    function addToCart(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      cart.push(prod);
+      document.getElementById("cart-count").innerText = cart.length;
+      alert(prod.name + " adicionado ao orçamento!");
+    }
+
+    function buyDirect(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+      const msg = `Olá, Casa das Scooters! Tenho interesse no produto: *${prod.name}* (${formatBRL(prod.price)}).`;
+      window.open(`https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openCart() {
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = "<p style='color:var(--muted);'>Seu orçamento está vazio.</p>";
+        document.getElementById("cart-total").innerText = "R$ 0,00";
+      } else {
+        let total = 0;
+        container.innerHTML = cart.map((item, idx) => {
+          total += item.price;
+          return `<div style="display:flex; justify-content:space-between; padding:0.5rem 0; border-bottom:1px solid #eee;">
+            <span>${item.name}</span>
+            <strong>${formatBRL(item.price)} <button onclick="removeCart(${idx})" style="color:red; margin-left:6px;">✕</button></strong>
+          </div>`;
+        }).join("");
+        document.getElementById("cart-total").innerText = formatBRL(total);
+      }
+      document.getElementById("cart-modal").classList.add("open");
+    }
+
+    function removeCart(idx) {
+      cart.splice(idx, 1);
+      document.getElementById("cart-count").innerText = cart.length;
+      openCart();
+    }
+
+    function sendCartWhats() {
+      if (cart.length === 0) return alert("Adicione pelo menos um item.");
+      let total = cart.reduce((acc, i) => acc + i.price, 0);
+      let linhas = cart.map(i => `• ${i.name} - ${formatBRL(i.price)}`).join("
+");
+      let msg = `Olá, *Casa das Scooters*! Gostaria de solicitar um orçamento:
+
+${linhas}
+
+*Total Estimado:* ${formatBRL(total)}`;
+      window.open(`https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function calcOficina() {
+      const checks = document.querySelectorAll("#service-list input:checked");
+      let total = 0;
+      checks.forEach(c => total += Number(c.dataset.price));
+      document.getElementById("oficina-total").innerText = formatBRL(total);
+    }
+
+    function enviarOficinaWhats() {
+      const nome = document.getElementById("of-nome").value || "Cliente";
+      const modelo = document.getElementById("of-modelo").value || "Não informado";
+      const turno = document.getElementById("of-turno").value;
+      const obs = document.getElementById("of-obs").value || "Sem observações";
+      const checks = Array.from(document.querySelectorAll("#service-list input:checked"));
+      const servicos = checks.length ? checks.map(c => `• ${c.value} (R$ ${c.dataset.price})`).join("
+") : "• Avaliação geral na oficina";
+      const total = checks.reduce((acc, c) => acc + Number(c.dataset.price), 0);
+
+      const msg = `🔧 *ORÇAMENTO DE OFICINA — CASA DAS SCOOTERS*
+
+*Cliente:* ${nome}
+*Veículo:* ${modelo}
+*Turno preferido:* ${turno}
+
+*Serviços:*
+${servicos}
+
+*Estimativa:* ${formatBRL(total)}
+*Obs:* ${obs}`;
+      window.open(`https://wa.me/${WHATS_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openAdminLogin() {
+      document.getElementById("login-modal").classList.add("open");
+    }
+
+    function checkAdminLogin() {
+      const pass = document.getElementById("admin-pass").value;
+      if (pass === "1234") {
+        closeModal("login-modal");
+        renderAdminStock();
+        document.getElementById("admin-modal").classList.add("open");
+      } else {
+        alert("Senha incorreta! Use 1234 para testar o protótipo.");
+      }
+    }
+
+    function renderAdminStock() {
+      const tbody = document.getElementById("admin-stock-table");
+      tbody.innerHTML = products.map(p => `
+        <tr>
+          <td>${p.name}</td>
+          <td>${formatBRL(p.price)}</td>
+          <td><strong>${p.stock} un.</strong></td>
+          <td>${p.stock <= 2 ? '<span class="badge-status st-low">Estoque Baixo</span>' : '<span class="badge-status st-ok">Normal</span>'}</td>
+          <td>
+            <button class="btn-add" style="padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="sellItem(${p.id})">-1 Venda</button>
+            <button class="btn-whats-sm" style="padding:0.35rem 0.65rem; font-size:0.8rem;" onclick="restockItem(${p.id})">+1 Repor</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function sellItem(id) {
+      const p = products.find(i => i.id === id);
+      if (p && p.stock > 0) {
+        p.stock--;
+        try { localStorage.setItem("cds_products", JSON.stringify(products)); } catch (e) {}
+        renderAdminStock();
+      }
+    }
+
+    function restockItem(id) {
+      const p = products.find(i => i.id === id);
+      if (p) {
+        p.stock++;
+        try { localStorage.setItem("cds_products", JSON.stringify(products)); } catch (e) {}
+        renderAdminStock();
+      }
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll(".tab-content").forEach(t => t.style.display = "none");
+      document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).style.display = "block";
+      if (btn) btn.classList.add("active");
+    }
+
+    function msgCliente(tel, texto) {
+      window.open(`https://wa.me/55${tel}?text=${encodeURIComponent(texto)}`, "_blank");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+  </script>
+</body>
+</html>
