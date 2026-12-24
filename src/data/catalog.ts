@@ -60,8 +60,8 @@ export interface PromoTemplate {
   message: string;
 }
 
-export const WHATSAPP_NUMBER = '5551995297018';
-export const WHATSAPP_DISPLAY = '(51) 99529-7018';
+export const WHATSAPP_NUMBER = '554797780290';
+export const WHATSAPP_DISPLAY = '(47) 9778-0290';
 export const STORE_ADDRESS = {
   street: 'Rua Monte Agulhas Negras, 353 — Sala',
   district: 'Bairro Monte Alegre — Camboriú/SC',
@@ -224,7 +224,7 @@ export const STATIC_REMINDERS: ReminderItem[] = [
     title: 'Parcela Vencendo Hoje — Marcos Oliveira',
     detail: 'Parcela 3/6 (R$ 580,00) · Scooter Tui Mais-S',
     actionLabel: 'Cobrar no WhatsApp',
-    phone: '51995297018',
+    phone: '4797780290',
     message:
       'Olá Marcos! Passando para lembrar que a parcela 3/6 da sua scooter na Casa das Scooters vence hoje. Qualquer dúvida estamos à disposição!',
   },
@@ -235,7 +235,7 @@ export const STATIC_REMINDERS: ReminderItem[] = [
     title: 'Revisão de 6 Meses — Juliana Mendes',
     detail: 'Comprou Scooter Yoyo N9 há 6 meses · Revisão preventiva',
     actionLabel: 'Avisar Revisão',
-    phone: '51995297018',
+    phone: '4797780290',
     message:
       'Olá Juliana! Tudo bem? Sua scooter completou 6 meses e já está na hora da revisão preventiva aqui na Casa das Scooters em Camboriú. Vamos agendar?',
   },
@@ -246,7 +246,7 @@ export const STATIC_REMINDERS: ReminderItem[] = [
     title: 'Troca de Óleo / Manutenção — Rafael Costa',
     detail: 'Moto 150cc atingiu 3.000 km desde a última troca',
     actionLabel: 'Lembrar Troca',
-    phone: '51995297018',
+    phone: '4797780290',
     message:
       'Olá Rafael! Aqui é da oficina Casa das Scooters. Passando para lembrar da troca de óleo programada da sua moto. Quer reservar um horário hoje?',
   },
@@ -261,7 +261,7 @@ export const INSTALLMENTS: InstallmentRecord[] = [
     amount: 580,
     status: 'vence-hoje',
     statusLabel: 'Vence hoje',
-    phone: '51995297018',
+    phone: '4797780290',
     message:
       'Olá Marcos! Lembrete amigável da sua parcela na Casa das Scooters.',
   },
@@ -273,7 +273,7 @@ export const INSTALLMENTS: InstallmentRecord[] = [
     amount: 350,
     status: 'em-dia',
     statusLabel: 'Em dia',
-    phone: '51995297018',
+    phone: '4797780290',
     message:
       'Olá Fernanda! Passando para enviar o lembrete da sua próxima parcela.',
   },
